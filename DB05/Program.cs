@@ -155,15 +155,25 @@
 //Go--26
 
 //------------------------------------------------ -
+//select * , 
+//	DENSE_RANK() over(order by  salary desc) as 'DR'
+//from Consultants;
+//Go--27
+
+//select * , 
+//	DENSE_RANK() over(order by  salary) as 'DR'
+//from Consultants
+//order by Salary desc ;
+//Go--28
+
+//------------------------------------------------ -
 select * , 
+	RANK() over(order by  salary) as 'RA',
 	DENSE_RANK() over(order by  salary desc) as 'DR'
 from Consultants;
-Go--27
+Go
+-- they both allows ties but dense rank
+--doesn't allow gaps unlike rank .
+--29
 
-select * , 
-	DENSE_RANK() over(order by  salary) as 'DR'
-from Consultants
-order by Salary desc ;
-Go--28
-
------------------------------------------------- -
+-------------------------------------------------
