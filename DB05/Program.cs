@@ -120,21 +120,38 @@
 //inner join DrugAdministrations as DA_2 on DA_2.PatientId = DA.PatientId ; --20
 //Go
 //------------------------------------------------------ -
+//select * , 
+//	ROW_NUMBER() over(order by  salary desc) as 'RN'
+//from Consultants;
+//Go--21
+
+
+//select *,
+//	ROW_NUMBER() over(order by salary) as 'RN'
+//from Consultants;
+//Go--22
+
+
+//select *,
+//	ROW_NUMBER() over(order by salary desc, Name) as 'RN'
+//from Consultants;
+//Go--23
+
+//------------------------------------------------ 
 select * , 
-	ROW_NUMBER() over(order by  salary desc) as 'RN'
+	RANK() over(order by  salary desc) as 'RA'
 from Consultants;
-Go--21
+Go--24
 
-
-select *,
-	ROW_NUMBER() over(order by salary) as 'RN'
+select * , 
+	RANK() over(order by  salary) as 'RA'
 from Consultants;
-Go--22
+Go--25
 
+select * , 
+	RANK() over(order by  salary) as 'RA'
+from Consultants
+order by Salary desc ;
+Go--26
 
-select *,
-	ROW_NUMBER() over(order by salary desc, Name) as 'RN'
-from Consultants;
-Go--23
-
------------------------------------------------- 
+------------------------------------------------ -
