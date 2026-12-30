@@ -138,20 +138,32 @@
 //Go--23
 
 //------------------------------------------------ 
+//select * , 
+//	RANK() over(order by  salary desc) as 'RA'
+//from Consultants;
+//Go--24
+
+//select * , 
+//	RANK() over(order by  salary) as 'RA'
+//from Consultants;
+//Go--25
+
+//select * , 
+//	RANK() over(order by  salary) as 'RA'
+//from Consultants
+//order by Salary desc ;
+//Go--26
+
+//------------------------------------------------ -
 select * , 
-	RANK() over(order by  salary desc) as 'RA'
+	DENSE_RANK() over(order by  salary desc) as 'DR'
 from Consultants;
-Go--24
+Go--27
 
 select * , 
-	RANK() over(order by  salary) as 'RA'
-from Consultants;
-Go--25
-
-select * , 
-	RANK() over(order by  salary) as 'RA'
+	DENSE_RANK() over(order by  salary) as 'DR'
 from Consultants
 order by Salary desc ;
-Go--26
+Go--28
 
 ------------------------------------------------ -
