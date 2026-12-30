@@ -177,19 +177,41 @@
 //--29
 
 //-------------------------------------------------
+//select * , 
+//	NTILE(2) over(order by  salary desc) as 'NT'
+//from Consultants;
+//Go--30
+
+//select * , 
+//	NTILE(3) over(order by  salary) as 'NT'
+//from Consultants;
+//Go--31
+
+//select * , 
+//	NTILE(4) over(order by  salary desc) as 'NT'
+//from Consultants; --
+//Go--32
+
+//------------------------------------------------ -
+ 
 select * , 
-	NTILE(2) over(order by  salary desc) as 'NT'
-from Consultants;
-Go--30
+	RANK() over(partition by ServesInWardId order by  salary desc) as 'RA'
+from Nurses;
+Go--33
 
 select * , 
-	NTILE(3) over(order by  salary) as 'NT'
-from Consultants;
-Go--31
+	ROW_NUMBER() over(partition by ServesInWardId order by  salary desc) as 'RN'
+from Nurses;
+Go--34
 
 select * , 
-	NTILE(4) over(order by  salary desc) as 'NT'
-from Consultants; --
-Go--32
+	Dense_rAnk() over(partition by ServesInWardId order by  salary desc) as 'DR'
+from Nurses;
+Go--35
+
+select * , 
+	NTILE(2) over(partition by ServesInWardId order by  salary desc) as 'NT'
+from Nurses;
+Go--36
 
 ------------------------------------------------ -
