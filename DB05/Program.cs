@@ -167,13 +167,29 @@
 //Go--28
 
 //------------------------------------------------ -
-select * , 
-	RANK() over(order by  salary) as 'RA',
-	DENSE_RANK() over(order by  salary desc) as 'DR'
-from Consultants;
-Go
--- they both allows ties but dense rank
---doesn't allow gaps unlike rank .
---29
+//select * , 
+//	RANK() over(order by  salary) as 'RA',
+//	DENSE_RANK() over(order by  salary desc) as 'DR'
+//from Consultants;
+//Go
+//-- they both allows ties but dense rank
+//--doesn't allow gaps unlike rank .
+//--29
 
--------------------------------------------------
+//-------------------------------------------------
+select * , 
+	NTILE(2) over(order by  salary desc) as 'NT'
+from Consultants;
+Go--30
+
+select * , 
+	NTILE(3) over(order by  salary) as 'NT'
+from Consultants;
+Go--31
+
+select * , 
+	NTILE(4) over(order by  salary desc) as 'NT'
+from Consultants; --
+Go--32
+
+------------------------------------------------ -
