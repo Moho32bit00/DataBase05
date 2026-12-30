@@ -193,25 +193,48 @@
 //Go--32
 
 //------------------------------------------------ -
- 
-select * , 
+
+//select * , 
+//	RANK() over(partition by ServesInWardId order by  salary desc) as 'RA'
+//from Nurses;
+//Go--33
+
+//select * , 
+//	ROW_NUMBER() over(partition by ServesInWardId order by  salary desc) as 'RN'
+//from Nurses;
+//Go--34
+
+//select * , 
+//	Dense_rAnk() over(partition by ServesInWardId order by  salary desc) as 'DR'
+//from Nurses;
+//Go--35
+
+//select * , 
+//	NTILE(2) over(partition by ServesInWardId order by  salary desc) as 'NT'
+//from Nurses;
+//Go--36
+
+//------------------------------------------------ -
+
+
+select N.name , W.Name , 
 	RANK() over(partition by ServesInWardId order by  salary desc) as 'RA'
-from Nurses;
-Go--33
+from Nurses as N
+inner join Wards W on w.Id = N.ServesInWardId;
+Go--37
 
-select * , 
-	ROW_NUMBER() over(partition by ServesInWardId order by  salary desc) as 'RN'
-from Nurses;
-Go--34
+select P.name 'Patient Name', W.Name'Ward Name' , C.Name 'Consultant Name',
+    RANK( ) over( order by  C.salary desc)as 'RA'
+from Patients as P 
+inner join PatientExaminations PE on PE.PatientId = P.Id 
+inner join Consultants C on C.Id = PE.ConsultantId 
+inner join Wards W on W.Id = P.WardId ;
+Go--38
 
-select * , 
-	Dense_rAnk() over(partition by ServesInWardId order by  salary desc) as 'DR'
-from Nurses;
-Go--35
-
-select * , 
-	NTILE(2) over(partition by ServesInWardId order by  salary desc) as 'NT'
-from Nurses;
-Go--36
-
------------------------------------------------- -
+select P.name 'Patient Name' , N.Name ' Nurse Name' , D.Dosage 'Drug Dosage' ,
+    RANK( ) over(partition by ServesInWardId order by  salary desc)as 'RA'
+from Patients as P 
+inner join DrugAdministrations DA on DA.PatientId = P.Id
+inner join Nurses N on N.Number = DA.NurseId 
+inner join Drugs D on D.Code = DA.DrugCode ;
+Go--39
